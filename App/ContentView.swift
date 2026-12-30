@@ -15,7 +15,7 @@ struct ContentView: View {
     @State private var dragStart: CGSize?
     @FocusState private var focused: Bool
 
-    private var version: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.2.0" }
+    private var version: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.2.1" }
 
     var body: some View {
         GeometryReader { screen in

@@ -1,4 +1,4 @@
-# SBCCalc 0.2.0
+# SBCCalc 0.2.1
 
 Simple Bridge Contract Calc: a contract bridge score calculator for iPhone, iPad and Mac.
 
