@@ -36,7 +36,9 @@ targets:
   SBCCalcMac:
     type: application
     platform: macOS
-    sources: [App]
+    sources:
+      - path: App
+        excludes: [Info.plist]      # the iOS one
     settings:
       base:
         PRODUCT_NAME: SBCCalc
