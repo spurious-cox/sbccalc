@@ -55,7 +55,7 @@ struct Deal {
     func score(_ method: ScoringMethod) -> DealScore? {
         guard let c = parsed, let declarer, let vulnerability, let outcome = Outcome.parse(result, for: c)
         else { return nil }
-        return Bcalc_score(c, declarer, vulnerability, outcome, method)
+        return sharedScore(c, declarer, vulnerability, outcome, method)
     }
 
     /// Why a finished-looking result cannot be scored.
@@ -65,6 +65,6 @@ struct Deal {
     }
 }
 
-private func Bcalc_score(_ c: Contract, _ d: Seat, _ v: Vulnerability, _ o: Outcome, _ m: ScoringMethod) -> DealScore {
+private func sharedScore(_ c: Contract, _ d: Seat, _ v: Vulnerability, _ o: Outcome, _ m: ScoringMethod) -> DealScore {
     score(contract: c, declarer: d, vulnerability: v, outcome: o, method: m)
 }

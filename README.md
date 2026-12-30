@@ -1,6 +1,6 @@
-# Bcalc 0.1.5
+# SBCCalc 0.2.0
 
-A contract bridge score calculator for iPhone, iPad and Mac.
+Simple Bridge Contract Calc: a contract bridge score calculator for iPhone, iPad and Mac.
 
 Enter the contract, pick the declarer and the vulnerability, and type the result. The score appears
 under North-South or East-West.
@@ -16,10 +16,10 @@ Requires iOS 17 or macOS 14 or later.
 ## Building
 
     xcodegen generate
-    open Bcalc.xcodeproj
+    open SBCCalc.xcodeproj
 
 The scoring checks run with:
 
-    swiftc App/Scoring.swift Tests/main.swift -o bcalctest && ./bcalctest
+    swiftc App/Scoring.swift Tests/main.swift -o sbccalctest && ./sbccalctest
 
 Problems and suggestions: please open an issue.

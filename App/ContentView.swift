@@ -15,7 +15,7 @@ struct ContentView: View {
     @State private var dragStart: CGSize?
     @FocusState private var focused: Bool
 
-    private var version: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.1.5" }
+    private var version: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.2.0" }
 
     var body: some View {
         GeometryReader { screen in
@@ -38,7 +38,7 @@ struct ContentView: View {
     private var page: some View {
         ZStack(alignment: .topLeading) {
             Color.white
-            Text("Bcalc \(version)").font(mono(56)).fixedSize().position(x: 265, y: 75)
+            Text("SBCCalc \(version)").font(mono(56)).fixedSize().position(x: 265, y: 75)
             Button { showSettings = true } label: {
                 Image(systemName: "gearshape").font(.system(size: 54)).frame(width: 90, height: 90)
             }
@@ -186,7 +186,7 @@ struct ContentView: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(KeyStyle())
-            .accessibilityLabel("Close Bcalc")
+            .accessibilityLabel("Close SBCCalc")
             .position(x: 657, y: 674)
             #endif
         }

@@ -1,10 +1,10 @@
 import SwiftUI
 
 @main
-struct BcalcApp: App {
+struct SBCCalcApp: App {
     var body: some Scene {
         #if os(macOS)
-        Window("Bcalc", id: "main") {
+        Window("SBCCalc", id: "main") {
             ContentView().preferredColorScheme(.light).frame(minWidth: 680, minHeight: 500)
         }
         .defaultSize(width: 950, height: 700)
