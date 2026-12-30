@@ -1,4 +1,4 @@
-# SBCCalc 0.2.1
+# SBCCalc 1.0
 
 Simple Bridge Contract Calc: a contract bridge score calculator for iPhone, iPad and Mac.
 
@@ -9,6 +9,7 @@ under North-South or East-West.
 - **Result:** the level made (`4` for four), or a minus number for tricks down. A number below the
   contract's level counts as down by the difference.
 - **Scoring:** Duplicate, Chicago or Rubber, chosen with the gear.
+- **Privacy:** nothing is collected. See [PRIVACY.md](PRIVACY.md).
 - **Keypad:** drag it by its frame. On a Mac you can also use the keyboard.
 
 Requires iOS 17 or macOS 14 or later.

@@ -8,6 +8,11 @@ private func label(_ size: CGFloat) -> Font { .custom("HelveticaNeue-Bold", fixe
 private func mono(_ size: CGFloat) -> Font { .custom("PTMono-Regular", fixedSize: size) }
 
 struct ContentView: View {
+    #if os(macOS)
+    var closeButton = true              // DISMISS is a Mac thing; iOS apps don't quit themselves
+    #else
+    var closeButton = false
+    #endif
     @State var deal = Deal()
     @AppStorage("scoringMethod") private var method: ScoringMethod = .duplicate
     @State private var showSettings = false
@@ -15,7 +20,7 @@ struct ContentView: View {
     @State private var dragStart: CGSize?
     @FocusState private var focused: Bool
 
-    private var version: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.2.1" }
+    private var version: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0" }
 
     var body: some View {
         GeometryReader { screen in
@@ -177,7 +182,7 @@ struct ContentView: View {
             }
             key("arrow.right.to.line", "Next field", symbol: true, x: 201 + 14 * 71.6, y: 832) { deal.tab() }
 
-            #if os(macOS)
+            if closeButton {
             Button { exit(0) } label: {
                 Text("DISMISS").font(label(38))
                     .frame(width: 250, height: 68)
@@ -188,7 +193,7 @@ struct ContentView: View {
             .buttonStyle(KeyStyle())
             .accessibilityLabel("Close SBCCalc")
             .position(x: 657, y: 674)
-            #endif
+            }
         }
         .frame(width: canvas.width, height: canvas.height, alignment: .topLeading)
     }
