@@ -44,6 +44,17 @@ struct Deal {
         cursor = at
     }
 
+    mutating func move(by steps: Int) {
+        cursor = max(0, min(self[field].count, (selected ? (steps < 0 ? 0 : self[field].count) : cursor) + (selected ? 0 : steps)))
+        selected = false
+    }
+
+    mutating func selectAll() { selected = !self[field].isEmpty; cursor = self[field].count }
+
+    mutating func paste(_ text: String) {
+        for c in text.uppercased() where !c.isWhitespace { type(c) }
+    }
+
     mutating func tab() {       // two fields, so back and forward both go to the other one
         field = field == .contract ? .result : .contract
         selected = !self[field].isEmpty
