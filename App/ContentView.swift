@@ -26,7 +26,7 @@ struct ContentView: View {
     @FocusState private var focused: Bool
     #endif
 
-    private var version: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.2" }
+    private var version: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.3" }
 
     var body: some View {
         GeometryReader { screen in
